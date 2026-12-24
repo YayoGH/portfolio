@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import claro from '../../assets/fumigamerica-claro.jpg';
+import nocturno from '../../assets/fumigamerica-nocturno.jpg';
+import { fumigamerica } from '../../datos';
+---
+<Base titulo="FumigAmérica, un sitio existente llevado a Astro | Yael Ochoa"
+  descripcion="Propuesta no oficial: migración a Astro del sitio de un negocio de Guadalajara, con correcciones de carga, navegación y modo nocturno.">
+  <header class="caso-cabeza">
+    <div class="ancho">
+      <h1>FumigAmérica, un sitio existente llevado a Astro</h1>
+      <p>Propuesta no oficial para un negocio de control de plagas de Guadalajara que quería cambiar su sitio. No llegó a presentarse.</p>
+      <div class="acciones">
+        <a class="boton" href={fumigamerica.demo}>Abrir la propuesta</a>
+        <a href={fumigamerica.codigo}>Ver el código</a>
+      </div>
+    </div>
+  </header>
+  <div class="ancho caso-cuerpo">
+    <section class="bloque"><h2>El problema</h2><div class="prosa">
+      <p>El sitio eran páginas HTML sueltas, cada una con su propia copia del menú y del pie. El logo pesaba 372 KB y algunos detalles fallaban al navegar.</p>
+    </div></section>
+    <section class="bloque"><h2>Qué se conservó</h2><div class="prosa">
+      <p>El logo, que ya venía del <span lang="en">rebranding</span>, casi todos los textos y la hoja de estilos del sitio anterior. No es un diseño desde cero: los ajustes visuales están en un archivo aparte, para distinguir lo heredado de lo nuevo.</p>
+    </div></section>
+    <section class="bloque"><h2>Qué cambió</h2><div class="prosa">
+      <p>Para FumigAmérica utilicé agentes de IA, apoyándome en el <span lang="en">rebranding</span> de su marca profesional que ya había realizado <a href={fumigamerica.disenadora}>Ariana</a>, su diseñadora gráfica. Las decisiones de diseño las tomamos entre Ariana y yo. El agente ayudó a crear el sitio y a encontrar discrepancias en los textos por cambios de políticas.</p>
+      <ul class="cambios">
+        <li><strong>Componentes</strong> El menú, el pie y la estructura común se escriben una sola vez.</li>
+        <li><strong>Logo</strong> La versión en blanco y negro pasó de 372&nbsp;KB a 7&nbsp;KB y declara su tamaño, para que la página no salte al cargar.</li>
+        <li><strong>Modo nocturno</strong> La preferencia se aplica antes de pintar la página. También se corrigió un azul ilegible sobre fondo oscuro.</li>
+        <li><strong>Cotización por WhatsApp</strong> El mensaje se codifica completo, así un «&» o un «#» ya no lo corta.</li>
+        <li><strong>Contenido</strong> «Nosotros» tiene página propia y la portada muestra menos etiquetas.</li>
+        <li><strong>Animaciones</strong> Si la librería externa no carga, el contenido sigue visible.</li>
+      </ul>
+    </div></section>
+    <figure class="modos">
+      <Image src={claro} widths={[400, 700, 1100]} sizes="(min-width: 760px) 570px, 92vw" alt="Página Nosotros en modo claro, con el titular en azul marino." />
+      <Image src={nocturno} widths={[400, 700, 1100]} sizes="(min-width: 760px) 570px, 92vw" alt="La misma página en modo nocturno, con el azul del titular aclarado." />
+      <figcaption>La página «Nosotros» en modo claro y nocturno. El azul se aclara sobre el fondo oscuro para que se lea.</figcaption>
+    </figure>
+    <section class="bloque"><h2>Qué mejoraría</h2><div class="prosa">
+      <p>En modo nocturno, el texto pequeño del logo todavía no se lee bien: pediría una versión para fondos oscuros.</p>
+      <p>Los iconos, las fuentes y las animaciones aún dependen de servidores externos. Los serviría desde el propio sitio y reemplazaría la hoja de estilos heredada por partes. También guardaría el trabajo en commits pequeños: la primera versión entró en uno solo.</p>
+    </div></section>
+  </div>
+</Base>
+
+<style>
+  .cambios { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+  .cambios li { margin: 0; }
+  .cambios strong { display: block; }
+  .modos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .modos :global(img) { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--linea); }
+  .modos figcaption { grid-column: 1 / -1; color: var(--suave); }
+  @media (max-width: 760px) { .modos { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .cambios { grid-template-columns: 1fr; } }
+</style>

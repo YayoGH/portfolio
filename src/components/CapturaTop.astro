@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import grande from '../assets/top.png';
+import movil from '../assets/top-movil.png';
+
+const g = await getImage({ src: grande, format: 'webp', quality: 82, widths: [640, 960, 1280, 1920, 2560] });
+const m = await getImage({ src: movil, format: 'webp', quality: 82, widths: [390, 780] });
+---
+<figure class="captura">
+  <div class="marco">
+    <picture>
+      <source media="(max-width: 640px)" srcset={m.srcSet.attribute} sizes="92vw" width="780" height="1240" />
+      <img src={g.src} srcset={g.srcSet.attribute} sizes="(min-width: 1240px) 1160px, 94vw" width="2560" height="1400"
+        fetchpriority="high"
+        alt="Portada de TOP: el titular dice cuántas horas quedan de hoy y, debajo, una línea de tiempo muestra los eventos del día con las horas pasadas rayadas." />
+    </picture>
+    <span class="zona z1" aria-hidden="true"><b>1</b></span>
+    <span class="zona z2" aria-hidden="true"><b>2</b></span>
+    <span class="zona z3" aria-hidden="true"><b>3</b></span>
+  </div>
+  <figcaption>
+    <ol>
+      <li class="n1"><strong>Calcula con la hora de quien visita.</strong> Las repeticiones conservan su hora aunque cambie el horario de verano, y hay una prueba que lo comprueba.</li>
+      <li class="n2"><strong>La demo no pide registro.</strong> Cada visitante recibe un calendario aislado, con límites de uso, que se borra después de 24 horas.</li>
+      <li class="n3"><strong>Lo rayado ya pasó.</strong> La vista resalta lo que queda del día, que es la idea de todo el producto.</li>
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .captura { margin: 0; }
+  .marco { position: relative; }
+  img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .zona { position: absolute; border: 3px solid transparent; border-radius: 10px; transition: border-color .15s; }
+  .zona b {
+    position: absolute; top: -14px; left: -14px; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--flor); color: var(--tinta); font-size: 1rem; line-height: 1;
+  }
+  .z1 { left: 2.2%; top: 17%; width: 65%; height: 45%; }
+  .z2 { left: 71%; top: 45.5%; width: 26.6%; height: 16.5%; }
+  .z3 { left: 2.2%; top: 72%; width: 95.5%; height: 26%; }
+  .z2 b { left: auto; right: -14px; }
+  .captura:has(.n1:hover) .z1, .captura:has(.n2:hover) .z2, .captura:has(.n3:hover) .z3 { border-color: var(--flor); }
+  ol { list-style: none; counter-reset: n; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  li { counter-increment: n; position: relative; padding-left: 2.6rem; }
+  li::before {
+    content: counter(n); position: absolute; left: 0; top: -.1rem; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--flor); color: var(--tinta); font-weight: 700;
+  }
+  li strong { display: block; }
+  @media (max-width: 860px) { ol { grid-template-columns: 1fr; gap: 1.25rem; } }
+  @media (max-width: 640px) {
+    .z1 { left: 3%; top: 15%; width: 94%; height: 25%; }
+    .z2 { left: 3%; top: 52%; width: 94%; height: 10%; }
+    .z3 { left: 3%; top: 72%; width: 94%; height: 26%; }
+    .zona b { left: auto; right: -8px; }
+  }
+</style>

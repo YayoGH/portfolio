@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/global.css';
+import fuente from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import Pendiente from '../components/Pendiente.astro';
+import { persona } from '../datos';
+
+interface Props { titulo: string; descripcion: string; indexar?: boolean }
+const { titulo, descripcion, indexar = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const inicio = Astro.url.pathname === '/' ? '' : '/';
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0c4a52" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="barra">
+      <div class="ancho">
+        <a class="marca" href="/">Yael Ochoa</a>
+        <nav aria-label="Principal">
+          <a href={`${inicio}#proyectos`}>Proyectos</a>
+          <a href={`${inicio}#como-trabajo`}>Cómo trabajo</a>
+          <a href={`${inicio}#sobre-mi`}>Sobre mí</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <footer id="contacto" class="contacto">
+      <div class="ancho">
+        <h2>¿Tienes una vacante en Guadalajara?</h2>
+        <p>Busco mi primer empleo como desarrollador web, presencial o remoto.</p>
+        {persona.correo && <a class="correo" href={`mailto:${persona.correo}`}>{persona.correo}</a>}
+        {!persona.correo && <Pendiente>define PUBLIC_CORREO en el archivo .env para mostrar tu correo.</Pendiente>}
+        <ul>
+          <li><a href={persona.linkedin}>LinkedIn</a></li>
+          <li><a href={persona.github}>GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import CapturaTop from '../../components/CapturaTop.astro';
+import { top } from '../../datos';
+---
+<Base titulo="TOP, un calendario que muestra lo que queda del día | Yael Ochoa"
+  descripcion="Cómo se hizo TOP: calendario de eventos y tareas con demo sin registro, datos aislados por usuario y pruebas automáticas.">
+  <header class="caso-cabeza">
+    <div class="ancho">
+      <h1>TOP, un calendario que muestra lo que queda del día</h1>
+      <p>Eventos y tareas en un mismo lugar, con vistas de mes, semana y día. Hecho con agentes de IA, Next.js, TypeScript y Supabase.</p>
+      <div class="acciones">
+        <a class="boton" href={top.demo}>Probar TOP</a>
+        <a href={top.codigo}>Ver el código</a>
+      </div>
+      <div class="caso-captura"><CapturaTop /></div>
+    </div>
+  </header>
+  <div class="ancho caso-cuerpo">
+    <section class="bloque"><h2>El problema</h2><div class="prosa">
+      <p>Siempre he sentido la necesidad de una herramienta que me ayude a gestionar mi tiempo de manera más efectiva, especialmente cuando tengo múltiples compromisos y tareas pendientes.</p>
+      <p>Un calendario normal da el mismo peso a la mañana que ya pasó y a la tarde que aún puedes organizar. TOP raya las horas pasadas y pone al frente las que quedan. Las tareas con fecha aparecen en su día, junto a los eventos.</p>
+    </div></section>
+    <section class="bloque"><h2>Decisiones del proyecto</h2><div class="prosa">
+      <p>La decisión de crear un calendario para ayudar a organizar el tiempo fue mía; el agente ayudó a estructurar y escribir el código.</p>
+      <h3>Una demo sin registro</h3>
+      <p>Quien visita entra con un usuario anónimo y datos de ejemplo. Tiene un máximo de 100 eventos, 100 tareas y 10 calendarios. Las demos de más de 24 horas se borran solas.</p>
+      <h3>La seguridad vive en la base de datos</h3>
+      <p>Las reglas de Postgres deciden qué filas puede leer y cambiar cada persona. Si la interfaz tuviera un error, los datos de otra cuenta seguirían protegidos.</p>
+      <h3>Los eventos repetidos se guardan una vez</h3>
+      <p>Se guarda la regla, no cientos de copias. Se puede mover o borrar un solo día sin tocar el resto de la serie.</p>
+    </div></section>
+    <section class="bloque"><h2>Qué hizo el agente</h2><div class="prosa">
+      <p>Escribió código y documentación. El historial lo registra: la portada y las reglas del repositorio, por ejemplo, llevan la firma de Claude como coautor.</p>
+      <p>Analicé cada cambio del agente con base en mis criterios y cambié lo que no cumplía con mis expectativas.</p>
+    </div></section>
+    <section class="bloque"><h2>Cómo se comprueba</h2><div class="prosa">
+      <ul>
+        <li>Las pruebas de seguridad aplican las migraciones a un Postgres integrado y confirman que nadie puede leer ni cambiar datos ajenos.</li>
+        <li>Las pruebas de calendario cubren el cambio de horario, los meses sin día 31 y los eventos que cruzan la medianoche.</li>
+        <li>La integración continua revisa estilo, tipos, pruebas y compilación.</li>
+        <li>La demo se prueba a mano, porque el captcha no se completa en un navegador automático.</li>
+      </ul>
+    </div></section>
+    <section class="bloque"><h2>Qué falta</h2><div class="prosa">
+      <p>Los avisos solo llegan con TOP abierto en una pestaña. El siguiente paso es enviarlos por correo desde una tarea programada.</p>
+    </div></section>
+  </div>
+</Base>

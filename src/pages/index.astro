@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CapturaTop from '../components/CapturaTop.astro';
+import fumi from '../assets/fumigamerica.jpg';
+import { top, fumigamerica } from '../datos';
+---
+<Base titulo="Yael Ochoa, desarrollador web en Guadalajara"
+  descripcion="Portafolio de Yael Ochoa, desarrollador web en Guadalajara. Proyectos en línea hechos con HTML, CSS, JavaScript y agentes de IA.">
+  <section class="portada">
+    <div class="ancho">
+      <h1>Hago aplicaciones web con agentes de IA y compruebo lo que entregan</h1>
+      <p class="entrada">Soy Yael Ochoa, desarrollador web en Guadalajara. Busco mi primer empleo, presencial o remoto. Este es TOP, mi proyecto principal: un calendario que puedes probar ahora mismo.</p>
+      <div class="acciones">
+        <a class="boton" href={top.demo}>Probar TOP</a>
+        <a href="/proyectos/top/">Leer cómo se hizo</a>
+      </div>
+      <CapturaTop />
+    </div>
+  </section>
+
+  <section id="proyectos" class="seccion">
+    <div class="ancho fumi">
+      <div class="sobre-claro">
+        <h2>FumigAmérica, un sitio existente llevado a Astro</h2>
+        <p>Propuesta no oficial para un negocio de control de plagas de Guadalajara. No llegó a presentarse. Trabajé las decisiones de diseño con Ariana, su diseñadora gráfica, ordené el código y corregí fallos.</p>
+        <dl>
+          <div><dt>Logo de la barra</dt><dd>de 372 KB a 7 KB</dd></div>
+          <div><dt>Menú y pie de página</dt><dd>un componente para todas las páginas</dd></div>
+          <div><dt>Modo nocturno</dt><dd>sin destello blanco al navegar</dd></div>
+        </dl>
+        <div class="acciones">
+          <a class="boton" href="/proyectos/fumigamerica/">Ver los cambios</a>
+          <a href={fumigamerica.demo}>Abrir la propuesta</a>
+        </div>
+      </div>
+      <Image src={fumi} widths={[480, 800, 1200]} sizes="(min-width: 900px) 620px, 92vw" alt="Portada de la propuesta para FumigAmérica, con el logo ampliado, el menú y el titular Protegemos tu hogar y empresa." />
+    </div>
+  </section>
+
+  <section id="como-trabajo" class="seccion trabajo">
+    <div class="ancho">
+      <h2>Cómo trabajo con agentes de IA</h2>
+      <p class="intro">Un agente escribe rápido, pero también se equivoca. Este es el recorrido de un cambio en TOP antes de publicarse.</p>
+      <ol>
+        <li><h3>Reglas por escrito</h3><p>El repositorio explica al agente la arquitectura, los comandos y lo que no puede hacer, como fusionar sin permiso.</p></li>
+        <li><h3>Cambio en una rama</h3><p>El cambio llega en un pull request que dice qué hace y qué falta probar.</p></li>
+        <li><h3>Pruebas automáticas</h3><p>Se revisan el estilo, los tipos, las pruebas y la compilación. Otro agente revisa el código.</p></li>
+        <li><h3>Prueba a mano</h3><p>Lo que una máquina no puede comprobar se prueba en el navegador. Después se publica.</p></li>
+      </ol>
+      <p class="ejemplo"><strong>Un caso real:</strong> la documentación de TOP describía mal una de sus pruebas. Pedí contrastarla con el código, apareció el error y se corrigió en el siguiente pull request.</p>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="seccion">
+    <div class="ancho sobre">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Estudio la Licenciatura en Desarrollo de Sistemas Web en UDGVirtual, en CUCEI. Está en curso: me faltan dos materias para titularme.</p>
+        <p>Todavía no tengo experiencia laboral. Por eso aquí hay pocos proyectos, todos en línea y explicados, incluido lo que les falta.</p>
+        <p>Siempre me llamó la atención el desarrollo web porque combina creatividad y resolución de problemas. Busco aprender y mejorar constantemente en el mundo del desarrollo web.</p>
+      </div>
+      <dl>
+        <div><dt>Base</dt><dd>HTML, CSS, JavaScript y Git</dd></div>
+        <div><dt>En aprendizaje</dt><dd>TypeScript</dd></div>
+        <div><dt>Con agentes de IA</dt><dd>Desarrollo y revisión de código con Claude Code. Así hice TOP, con Next.js y Supabase.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portada { background: var(--agave); color: var(--blanco); padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3.5rem, 7vw, 6rem); }
+  .portada h1 { max-width: 21ch; }
+  .entrada { max-width: 62ch; margin-top: 1.25rem; font-size: 1.15rem; }
+  .portada .acciones { margin-block: 1.75rem 3rem; }
+  .fumi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem 4rem; align-items: center; }
+  .fumi p { margin-top: 1.25rem; }
+  .fumi :global(img) { width: 100%; height: auto; border-radius: 10px; display: block; }
+  dl { margin: 1.75rem 0; }
+  dl div { padding-block: .8rem; border-top: 1px solid var(--linea); }
+  dt { font-weight: 700; }
+  dd { margin: 0; color: var(--suave); }
+  .trabajo { background: var(--agave-claro); }
+  .intro { max-width: 60ch; margin-top: 1.25rem; font-size: 1.15rem; }
+  .trabajo ol { list-style: none; counter-reset: paso; margin: 3rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .trabajo li { counter-increment: paso; }
+  .trabajo li::before { content: counter(paso); display: block; font-size: 2.6rem; font-weight: 750; font-stretch: 115%; line-height: 1; color: var(--agave); margin-bottom: .8rem; }
+  .trabajo li p { margin-top: .5rem; }
+  .ejemplo { max-width: 68ch; padding: 1.4rem 1.6rem; background: var(--blanco); border-radius: 10px; }
+  .sobre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 5rem; }
+  .sobre p { margin-top: 1.25rem; max-width: 58ch; }
+  .sobre dl { margin: 0; }
+  @media (max-width: 900px) { .fumi, .sobre { grid-template-columns: 1fr; } .trabajo ol { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .trabajo ol { grid-template-columns: 1fr; } }
+</style>
