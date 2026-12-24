@@ -46,7 +46,7 @@ const inicio = Astro.url.pathname === '/' ? '' : '/';
     <footer id="contacto" class="contacto">
       <div class="ancho">
         <h2>¿Tienes una vacante en Guadalajara?</h2>
-        <p>Busco mi primer empleo como desarrollador web, presencial o remoto.</p>
+        <p>Busco mi primer puesto como desarrollador web, presencial o remoto.</p>
         {persona.correo && <a class="correo" href={`mailto:${persona.correo}`}>{persona.correo}</a>}
         {!persona.correo && <Pendiente>define PUBLIC_CORREO en el archivo .env para mostrar tu correo.</Pendiente>}
         <ul>
